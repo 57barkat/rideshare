@@ -52,26 +52,26 @@ coverage/
 *.tgz
 
 # --- React specific ---
-/frontend/node_modules/
-/frontend/build/
+/rideshare-frontend/node_modules/
+/rideshare-frontend/build/
 
 # --- Backend specific ---
 /backend/node_modules/
 /backend/dist/
 
-# --- Frontend (React + TypeScript) ---
-/frontend/node_modules/
-/frontend/build/
-/frontend/dist/
-/frontend/.next/
-/frontend/.cache/
-/frontend/coverage/
-/frontend/.env
-/frontend/.env.local
-/frontend/.env.development.local
-/frontend/.env.test.local
-/frontend/.env.production.local
-/frontend/.DS_Store
-/frontend/.vscode/
-/frontend/.idea/
-/frontend/*.tsbuildinfo
+# --- rideshare-frontend (React + TypeScript) ---
+/rideshare-frontend/node_modules/
+/rideshare-frontend/build/
+/rideshare-frontend/dist/
+/rideshare-frontend/.next/
+/rideshare-frontend/.cache/
+/rideshare-frontend/coverage/
+/rideshare-frontend/.env
+/rideshare-frontend/.env.local
+/rideshare-frontend/.env.development.local
+/rideshare-frontend/.env.test.local
+/rideshare-frontend/.env.production.local
+/rideshare-frontend/.DS_Store
+/rideshare-frontend/.vscode/
+/rideshare-frontend/.idea/
+/rideshare-frontend/*.tsbuildinfo

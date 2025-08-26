@@ -1,16 +1,22 @@
+import "reflect-metadata";
 import express from "express";
-import dotenv from "dotenv";
-
-dotenv.config();
+import { AppDataSource } from "./../ormconfig";
+import router from "./routes/index";
+// import userRoutes from "./routes/user.routes";
 
 const app = express();
 app.use(express.json());
 
-app.get("/", (_, res) => {
-  res.send("🚖 RideShare API running!");
-});
+// Routes
+app.use("/api", router);
 
-const PORT = process.env.PORT || 4000;
-app.listen(PORT, () => {
-  console.log(`Server running on http://localhost:${PORT}`);
-});
+// app.use("/api", routes);
+
+AppDataSource.initialize()
+  .then(() => {
+    console.log("✅ Database connected");
+    app.listen(4000, () =>
+      console.log("🚖 Server running on http://localhost:4000")
+    );
+  })
+  .catch((err) => console.error("❌ DB connection error:", err));
