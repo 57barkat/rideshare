@@ -1,0 +1,40 @@
+.header {
+  display: flex;
+  position: fixed;
+  top: 0;
+  width: 100%;
+  justify-content: center;
+  align-items: center;
+ 
+  background: #222;
+  color: #fff;
+}
+.header-child {
+  width: 98%;
+  /* max-width: 1200px; */
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 0;
+}
+.header-logo {
+  font-size: 1.5rem;
+  font-weight: bold;
+}
+.header-logout {
+  background: #e74c3c;
+  color: #fff;
+  border: none;
+  padding: 0.5rem 1rem;
+  border-radius: 4px;
+  cursor: pointer;
+}
+@media (max-width: 600px) {
+  .header {
+    flex-direction: column;
+    padding: 1rem;
+  }
+  .header-logo {
+    margin-bottom: 0.5rem;
+  }
+}

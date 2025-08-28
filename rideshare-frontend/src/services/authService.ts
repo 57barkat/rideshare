@@ -1,13 +1,23 @@
-import axios from 'axios';
+ import api from './apiService/api';
 
-const API_URL = 5000;
+ 
 
 export const login = async (email: string, password: string) => {
-  const res = await axios.post(`${API_URL}/login`, { email, password });
+  const res = await api.post("/user/login", { email, password });
+  console.log(res.data);
   return res.data;
 };
 
-export const register = async (data: { email: string; password: string; name: string }) => {
-  const res = await axios.post(`${API_URL}/register`, data);
+export const register = async (data: {
+  email: string;
+  password: string;
+  confirmPassword: string;
+  name: string;
+  phoneNumber: string;
+  address: string;
+  zipcode: string;
+}) => {
+  const res = await api.post("/user/register", data);
   return res.data;
 };
+

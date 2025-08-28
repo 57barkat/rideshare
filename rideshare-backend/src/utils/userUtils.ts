@@ -2,6 +2,7 @@ import { AppDataSource } from "../../ormconfig";
 import { User } from "../entities/User";
 
 type UserInput = {
+  name: string;
   email: string;
   password: string;
   phoneNumber: string;
@@ -14,6 +15,7 @@ export const saveUser = async (input: UserInput) => {
 
   // Create new user instance
   const user = userRepo.create({
+    name: input.name,
     email: input.email,
     password: input.password,
     phoneNumber: input.phoneNumber,

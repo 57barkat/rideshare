@@ -2,15 +2,24 @@ import "reflect-metadata";
 import express from "express";
 import { AppDataSource } from "./../ormconfig";
 import router from "./routes/index";
-// import userRoutes from "./routes/user.routes";
+import cookieParser from "cookie-parser";
+import cors from "cors";
 
 const app = express();
+
+// ✅ Fix CORS for cookies + credentials
+app.use(
+  cors({
+    origin: "http://localhost:5173", // your frontend URL
+    credentials: true,
+  })
+);
+
 app.use(express.json());
+app.use(cookieParser());
 
 // Routes
 app.use("/api", router);
-
-// app.use("/api", routes);
 
 AppDataSource.initialize()
   .then(() => {

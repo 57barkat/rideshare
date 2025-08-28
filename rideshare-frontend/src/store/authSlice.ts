@@ -5,7 +5,9 @@ interface User {
   id: string;
   name: string;
   email: string;
-  // Add other user fields as needed
+  phoneNumber: string;
+  address: string;
+  zipcode: string;
 }
 
 interface AuthState {
