@@ -1,0 +1,19 @@
+.hero-carousel {
+  max-width: 1200px; /* keeps it from stretching full page */
+  margin: auto; /* center on screen */
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0px 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+.carousel-img {
+  height: 400px; /* control height */
+  object-fit: cover; /* crop image nicely */
+  border-radius: 12px;
+}
+
+.carousel-caption {
+  background: rgba(0, 0, 0, 0.5); /* semi-transparent background */
+  padding: 10px;
+  border-radius: 8px;
+}

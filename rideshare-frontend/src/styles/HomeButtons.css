@@ -1,0 +1,34 @@
+/* HomeButtons.css */
+
+.home-cards {
+  margin-top: 3rem;
+  margin-bottom: 3rem;
+}
+
+.home-cards .card {
+  border-radius: 1rem;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.home-cards .card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+}
+
+.home-cards .card-title {
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: #333;
+}
+
+.home-cards .card-text {
+  font-size: 1rem;
+  color: #666;
+  margin-bottom: 1.5rem;
+}
+
+.home-cards .btn {
+  padding: 0.6rem 1.5rem;
+  font-size: 1.1rem;
+  border-radius: 0.5rem;
+}

@@ -1,0 +1,26 @@
+.separator-container {
+  display: flex;
+  justify-content: center;
+  margin: 2rem 0;
+}
+
+.separator {
+  border: none;
+  border-top: 2px solid #ddd;
+  width: var(--sm-width, 80%); /* fallback */
+  transition: width 0.3s ease;
+}
+
+/* medium breakpoint */
+@media (min-width: 768px) {
+  .separator {
+    width: var(--md-width, 60%);
+  }
+}
+
+/* large breakpoint */
+@media (min-width: 1200px) {
+  .separator {
+    width: var(--lg-width, 40%);
+  }
+}

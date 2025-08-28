@@ -17,7 +17,7 @@ const Header: React.FC = () => {
   return (
     <header className="header">
       <div className="header-child">
-        <div className="header-logo">RideShare</div>
+        <div className="header-logo">BarkatSpaces</div>
       <button className="header-logout" onClick={handleLogout}>Logout</button>
       </div>
     </header>
@@ -25,3 +25,4 @@ const Header: React.FC = () => {
 };
 
 export default Header;
+

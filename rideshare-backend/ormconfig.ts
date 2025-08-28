@@ -1,5 +1,7 @@
 import { DataSource } from "typeorm";
 import { User } from "./src/entities/User";
+import { Property } from "./src/entities/Property";
+import { PropertyImage } from "./src/entities/PropertyImage";
 // import { Driver } from "./src/entities/Driver";
 // import { Ride } from "./src/entities/Ride";
 
@@ -12,7 +14,7 @@ export const AppDataSource = new DataSource({
   database: "rideshare",
   synchronize: true,   // ⚠️ dev only, auto-creates tables
   logging: true,
-  entities: [User],
+  entities: [User , Property , PropertyImage],
   migrations: [],
   subscribers: [],
 });

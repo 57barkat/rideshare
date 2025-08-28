@@ -1,13 +1,14 @@
 .header {
   display: flex;
+  position: absolute;
   position: fixed;
   top: 0;
   width: 100%;
   justify-content: center;
   align-items: center;
- 
   background: #222;
   color: #fff;
+  z-index: 1000;
 }
 .header-child {
   width: 98%;

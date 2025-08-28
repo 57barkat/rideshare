@@ -15,6 +15,7 @@ const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) => {
         <Sidebar collapsed={sidebarCollapsed} onToggle={() => setSidebarCollapsed(!sidebarCollapsed)} />
         <main
           className={`layout-main${sidebarCollapsed ? ' collapsed' : ''}`}
+          style={{marginTop:"64px", height:"calc(100vh - 140px)", overflowY:"auto"}}
         >
           {children}
         </main>
