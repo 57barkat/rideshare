@@ -4,7 +4,7 @@ import { PropertyService } from "../service/property.service";
 export const PropertyController = {
   create: async (req: Request, res: Response) => {
     try {
-      const userId = (req as any).user?.id; // set by your auth middleware
+      const userId = (req as any).user?.id;  
       if (!userId) return res.status(401).json({ message: "Unauthorized" });
 
       const property = await PropertyService.createProperty(req.body, userId);
@@ -51,6 +51,24 @@ export const PropertyController = {
       res.json(list);
     } catch (e: any) {
       res.status(500).json({ message: e.message });
+    }
+  },
+
+  update: async (req: Request, res: Response) => {
+    try {
+      const property = await PropertyService.updateProperty(Number(req.params.id), req.body, (req as any).user.id);
+      res.json({ success: true, property });
+    } catch (err: any) {
+      res.status(400).json({ success: false, error: err.message });
+    }
+  },
+
+  delete: async (req: Request, res: Response) => {
+    try {
+      await PropertyService.deleteProperty(Number(req.params.id), (req as any).user.id);
+      res.json({ success: true });
+    } catch (err: any) {
+      res.status(400).json({ success: false, error: err.message });
     }
   },
 

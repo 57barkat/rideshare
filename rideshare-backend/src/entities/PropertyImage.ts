@@ -14,7 +14,7 @@ export class PropertyImage {
 
   @Index()
   @Column({ length: 255 })
-  public_id!: string;  // Cloudinary public id (needed for delete)
+  public_id!: string;  
 
   @Column({ type: "boolean", default: false })
   is_primary!: boolean;

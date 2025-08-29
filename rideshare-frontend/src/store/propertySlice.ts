@@ -1,7 +1,12 @@
-// src/redux/slices/propertySlice.ts
 import { createSlice, createAsyncThunk } from "@reduxjs/toolkit";
-import { uploadPropertyImages } from "../services/propertyService";
- 
+import { createProperty, uploadPropertyImages } from "../services/propertyService";
+
+export const createPropertyThunk = createAsyncThunk(
+  "properties/createProperty",
+  async (propertyData: unknown) => {
+    return await createProperty(propertyData);
+  }
+);
 
 export const uploadImagesThunk = createAsyncThunk(
   "properties/uploadImages",
@@ -13,7 +18,7 @@ export const uploadImagesThunk = createAsyncThunk(
 interface PropertyState {
   loading: boolean;
   error: string | null;
-  images: string[]; // or any[] if your images are not strings
+  images: string[];
 }
 
 const initialState: PropertyState = {
@@ -28,13 +33,26 @@ const propertySlice = createSlice({
   reducers: {},
   extraReducers: (builder) => {
     builder
-      .addCase(uploadImagesThunk.pending, (state) => {
+      .addCase(createPropertyThunk.pending, (state) => {
         state.loading = true;
         state.error = null;
       })
+      .addCase(createPropertyThunk.fulfilled, (state) => {
+        state.loading = false;
+      })
+      .addCase(createPropertyThunk.rejected, (state, action) => {
+        state.loading = false;
+        state.error = action.error.message || "Failed to create property";
+      })
+      .addCase(uploadImagesThunk.pending, (state) => {
+        state.loading = true;
+      })
       .addCase(uploadImagesThunk.fulfilled, (state, action) => {
         state.loading = false;
-        state.images = action.payload; 
+        // Store only image URLs, not the whole image objects
+        state.images = Array.isArray(action.payload)
+          ? action.payload.map((img: { image_url: string }) => img.image_url)
+          : [];
       })
       .addCase(uploadImagesThunk.rejected, (state, action) => {
         state.loading = false;

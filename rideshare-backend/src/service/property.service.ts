@@ -1,4 +1,4 @@
-import { AppDataSource } from "../../ormconfig"; // adjust path if needed
+import { AppDataSource } from "../../ormconfig";  
 import { Property } from "../entities/Property";
 import { PropertyImage } from "../entities/PropertyImage";
 import { uploadBufferToCloudinary, deleteFromCloudinary } from "../utils/cloudinary";
@@ -70,5 +70,22 @@ export const PropertyService = {
     await deleteFromCloudinary(img.public_id);
     await imageRepo.delete({ id: imageId });
     return { success: true };
+  },
+
+  async updateProperty(id: number, payload: Partial<Property>, userId: number) {
+    const property = await propertyRepo.findOne({ where: { id }, relations: ["user"] });
+    if (!property) throw new Error("Property not found");
+    if (property.user.id !== userId) throw new Error("Unauthorized");
+    Object.assign(property, payload);
+    return propertyRepo.save(property);
+  },
+
+  async deleteProperty(id: number, userId: number) {
+    const property = await propertyRepo.findOne({ where: { id }, relations: ["user"] });
+    if (!property) throw new Error("Property not found");
+    if (property.user.id !== userId) throw new Error("Unauthorized");
+    property.status = "deleted";
+    await propertyRepo.save(property);
+    return true;
   },
 };

@@ -21,14 +21,11 @@ build/
 out/
 
 # --- Environment files ---
-.env
-.env.local
 .env.development.local
 .env.test.local
 .env.production.local
 
 # --- IDE / OS files ---
-.vscode/
 .idea/
 *.swp
 *.swo
@@ -75,3 +72,4 @@ coverage/
 /rideshare-frontend/.vscode/
 /rideshare-frontend/.idea/
 /rideshare-frontend/*.tsbuildinfo
+config.bat

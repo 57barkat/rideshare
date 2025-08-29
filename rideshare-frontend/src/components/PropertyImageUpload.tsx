@@ -1,9 +1,7 @@
 import React, { useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
-import type { RootState } from "../store/store";
-import type { AppDispatch } from "../store/store"; // Add this import
+import type { AppDispatch, RootState } from "../store/store";
 import { uploadImagesThunk } from "../store/propertySlice";
-  // Adjust the path if your store file is elsewhere
  
 
 interface Props {
@@ -12,28 +10,22 @@ interface Props {
 
 const PropertyImageUpload: React.FC<Props> = ({ propertyId }) => {
   const dispatch = useDispatch<AppDispatch>();
-  const { loading, error, images } = useSelector(
-    (state: RootState) => state.properties
-  );
+  const { loading, error, images } = useSelector((state: RootState) => state.properties);
 
   const [files, setFiles] = useState<File[]>([]);
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    if (e.target.files) {
-      setFiles(Array.from(e.target.files));
-    }
+    if (e.target.files) setFiles(Array.from(e.target.files));
   };
 
   const handleUpload = () => {
-    if (files.length > 0) {
-      dispatch(uploadImagesThunk({ propertyId, images: files }));
-    }
+    if (files.length > 0) dispatch(uploadImagesThunk({ propertyId, images: files }));
   };
 
   return (
     <div>
       <input type="file" multiple onChange={handleChange} />
-      <button onClick={handleUpload} disabled={loading}>
+      <button onClick={handleUpload} disabled={loading || files.length === 0}>
         {loading ? "Uploading..." : "Upload Images"}
       </button>
       {error && <p style={{ color: "red" }}>{error}</p>}
@@ -43,4 +35,3 @@ const PropertyImageUpload: React.FC<Props> = ({ propertyId }) => {
 };
 
 export default PropertyImageUpload;
- 

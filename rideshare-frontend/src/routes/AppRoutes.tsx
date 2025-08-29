@@ -4,7 +4,7 @@ import RegisterPage from '../pages/RegisterPage';
 import ProtectedRoute from '../components/ProtectedRoute';
 import HomePage from '../pages/homePage';
 import Layout from '../components/Layout';
-import PropertyImageUpload from '../components/PropertyImageUpload';
+import AddPropertyPage from '../pages/AddPropertyPage';
 
 const AppRoutes = () => (
   <BrowserRouter>
@@ -24,11 +24,11 @@ const AppRoutes = () => (
       />
       {/* Example for another protected page */}
       <Route
-        path="/upload"
+        path="/property-details"
         element={
           <ProtectedRoute>
             <Layout>
-              <PropertyImageUpload propertyId={1} />
+              <AddPropertyPage />
             </Layout>
           </ProtectedRoute>
         }

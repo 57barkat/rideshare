@@ -4,6 +4,7 @@ import { PropertyController } from "../controller/property.controller";
 import { validate } from "../middleware/validate";
 import { createPropertySchema } from "../validators/property.validator";
 import { authMiddleware } from "../middleware/userMiddleware/userMiddleware"; // your existing auth
+import { propertyOwnerMiddleware } from "../middleware/propertyMiddleware";
 
 const router = Router();
 
@@ -19,6 +20,12 @@ const upload = multer({
 
 // create property (metadata only)
 router.post("/", authMiddleware, validate(createPropertySchema), PropertyController.create);
+
+// update property
+router.put("/:id", authMiddleware, propertyOwnerMiddleware, PropertyController.update);
+
+// delete property
+router.delete("/:id", authMiddleware, propertyOwnerMiddleware, PropertyController.delete);
 
 // upload images for a property
 router.post("/:id/images", authMiddleware, upload.array("images", 8), PropertyController.addImages);

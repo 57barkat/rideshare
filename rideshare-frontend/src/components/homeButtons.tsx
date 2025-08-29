@@ -3,8 +3,10 @@ import Button from "react-bootstrap/Button";
 import Row from "react-bootstrap/Row";
 import Col from "react-bootstrap/Col";
 import "../styles/HomeButtons.css";  
+import { useNavigate } from "react-router-dom";
 
 function HomeButtons() {
+  const navigate = useNavigate()
   return (
     <div className="container home-cards">
       <Row className="g-4">
@@ -15,7 +17,7 @@ function HomeButtons() {
               <Card.Text>
                 Have a house, flat, or shop to rent? Upload your property and connect with potential tenants easily.
               </Card.Text>
-              <Button variant="primary" size="lg">
+              <Button variant="primary" size="lg" onClick={() => {navigate("/property-details")}}>
                 Upload Now
               </Button>
             </Card.Body>

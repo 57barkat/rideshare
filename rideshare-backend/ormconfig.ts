@@ -12,7 +12,7 @@ export const AppDataSource = new DataSource({
   username: "postgres",
   password: "123",
   database: "rideshare",
-  synchronize: true,   // ⚠️ dev only, auto-creates tables
+  synchronize: true,  
   logging: true,
   entities: [User , Property , PropertyImage],
   migrations: [],
